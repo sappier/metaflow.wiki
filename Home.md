@@ -37,15 +37,6 @@ Check you have an access to the cluster:
 kubectl cluster-info
 ```
 
-#### Fix the container runtime executor
-```
-kubectl -n argo patch cm workflow-controller-configmap -p '{"data": {"containerRuntimeExecutor": "pns"}}'
-```
-Restart the `workflow-controller` deployment.
-```
-kubectl rollout restart deployment workflow-controller -n argo
-```
-
 Install Argo
 ------------
 
@@ -53,6 +44,17 @@ Follow https://argoproj.github.io/argo/installation/ to install Argo using **sta
 ```
 kubectl create ns argo
 kubectl apply -n argo -f https://raw.githubusercontent.com/argoproj/argo/stable/manifests/install.yaml
+```
+
+### Fix the container runtime executor
+
+```
+kubectl -n argo patch cm workflow-controller-configmap -p '{"data": {"containerRuntimeExecutor": "pns"}}'
+```
+
+Restart the `workflow-controller` deployment.
+```
+kubectl rollout restart deployment workflow-controller -n argo
 ```
 
 ### Add access rights to the `default`
