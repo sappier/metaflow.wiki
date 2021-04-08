@@ -45,6 +45,10 @@ Follow https://argoproj.github.io/argo/installation/ to install Argo using **sta
 kubectl create ns argo
 kubectl apply -n argo -f https://raw.githubusercontent.com/argoproj/argo/stable/manifests/install.yaml
 ```
+⚠ **Note** If the installation above doesn't work (e.g. I can't access argo-server UI in v3.0.1), install previous version:
+```
+kubectl apply -n argo -f https://raw.githubusercontent.com/argoproj/argo-workflows/v2.12.11/manifests/install.yaml
+```
 
 ### Fix the container runtime executor
 
