@@ -40,7 +40,7 @@ kubectl cluster-info
 Install Argo
 ------------
 
-Follow https://argoproj.github.io/argo/installation/ to install Argo using **standard cluster-wide installation**:
+Follow https://argoproj.github.io/argo-workflows/installation/ to install Argo using **standard cluster-wide installation**:
 ```
 kubectl create ns argo
 kubectl apply -n argo -f https://raw.githubusercontent.com/argoproj/argo/stable/manifests/install.yaml
